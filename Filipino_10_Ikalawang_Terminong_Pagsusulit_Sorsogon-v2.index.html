@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ikalawang Terminong Pagsusulit sa Filipino 10 - Sorsogon</title>
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1fae5;
+    --danger: #dc2626;
+    --success: #059669;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .school-title h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .school-title p {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .timer-box {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.5rem 1.1rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .timer-box.warning {
+    background: var(--danger);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+  .timer-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; }
+  .timer-value { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  .container {
+    max-width: 1100px;
+    margin: 1.75rem auto;
+    padding: 0 1rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+    margin-bottom: 1.5rem;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: #92400e;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; transform: none; }
+  .btn-secondary { background: #e5e7eb; color: #1f2937; }
+  .btn-secondary:hover { background: #d1d5db; }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-accent:hover { background: #b45309; }
+
+  .exam-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .exam-layout { grid-template-columns: 1fr; }
+  }
+
+  .context-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary-light);
+    padding: 1.1rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+  }
+  .context-box h4 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+  .poem-text {
+    white-space: pre-line;
+    font-style: italic;
+    color: #334155;
+    padding-left: 0.5rem;
+  }
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .question-text {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #111827;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .option-item:hover {
+    border-color: #93c5fd;
+    background: #f0f9ff;
+  }
+  .option-item.selected {
+    border-color: var(--primary);
+    background: #ecfdf5;
+  }
+  .option-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .option-item.selected .option-letter {
+    background: var(--primary);
+    color: white;
+  }
+
+  .nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .palette-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+    position: sticky;
+    top: 95px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.45rem;
+    margin: 1rem 0;
+  }
+  .p-btn {
+    aspect-ratio: 1;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .p-btn.answered {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary);
+  }
+  .p-btn.current {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .alert-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+  .hidden { display: none !important; }
+
+  /* Visual Poster & Graph Recreations */
+  .poster-visual {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: white;
+    border-radius: 10px;
+    padding: 1.1rem;
+    margin-bottom: 1rem;
+    border: 2px solid #f59e0b;
+  }
+  .poster-banner {
+    background: #7e22ce;
+    color: #fef08a;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.6rem;
+    display: inline-block;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    margin-bottom: 0.6rem;
+  }
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 0.6rem 0;
+  }
+  .poster-char {
+    background: rgba(255,255,255,0.1);
+    padding: 0.65rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .poster-tagline {
+    font-style: italic;
+    color: #fde68a;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+  .result-summary {
+    text-align: center;
+    padding: 1.5rem 0;
+  }
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #ecfdf5;
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .score-num { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+  .score-total { font-size: 0.9rem; color: var(--muted); }
+  .review-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.9rem;
+  }
+  .review-item.correct { border-left: 5px solid var(--success); }
+  .review-item.wrong { border-left: 5px solid var(--danger); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="school-title">
+      <h1>PAMBANSANG MATAAS NA PAARALAN NG SORSOGON</h1>
+      <p>Sangay ng mga Paaralang Panlungsod ng Sorsogon • Filipino 10 (T.P. 2026–2027)</p>
+    </div>
+    <div id="timerBox" class="timer-box hidden">
+      <div class="timer-label">Natitirang Oras</div>
+      <div id="timerDisplay" class="timer-value">60:00</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN / START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="badge">IKALAWANG TERMINONG PAGSUSULIT • 50 AYTEM</span>
+    <h2 style="margin-bottom: 0.5rem; color: var(--primary);">Pagsusulit sa Filipino 10 (Kontekstwalisado para sa mga Sorsoganon)</h2>
+    <p style="color: var(--muted); margin-bottom: 1.5rem;">
+      Basahin at unawain nang mabuti ang mga panuto bago magsimula. Ang pagsusulit na ito ay may <strong>50 aytem</strong> na naka-randomize ang pagkakasunod-sunod at dapat matapos sa loob ng <strong>1 oras (60 minuto)</strong>.
+    </p>
+
+    <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 1rem 1.25rem; border-radius: 10px; margin-bottom: 1.5rem; font-size: 0.92rem;">
+      <strong>Mahahalagang Paalala sa mga Mag-aaral:</strong>
+      <ul style="margin-left: 1.25rem; margin-top: 0.4rem;">
+        <li>Isang beses lamang maaaring kumuha ng pagsusulit ang bawat mag-aaral (Single-Attempt Policy).</li>
+        <li>Kapag nagsimula na ang oras, magpapatuloy ang countdown hanggang sa matapos ang 60 minuto.</li>
+        <li>Awtomatikong isusumite ang iyong mga sagot kapag naubos na ang itinakdang oras.</li>
+      </ul>
+    </div>
+
+    <div id="loginError" class="alert-box hidden"></div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="studentName">Buong Pangalan (Apelyido, Pangalan, Gitnang Inisyal)</label>
+        <input type="text" id="studentName" placeholder="Halimbawa: De la Cruz, Juan M." required>
+      </div>
+      <div class="form-group">
+        <label for="studentSection">Pangkat / Seksyon (Baitang 10)</label>
+        <input type="text" id="studentSection" placeholder="Halimbawa: 10 - Bulusan / 10 - Rizal" required>
+      </div>
+    </div>
+
+    <button class="btn" onclick="startExam()" style="width: 100%; margin-top: 0.5rem;">
+      Simulan ang Pagsusulit Ngayon
+    </button>
+  </div>
+
+  <!-- EXAM INTERFACE -->
+  <div id="examScreen" class="exam-layout hidden">
+    <div class="card">
+      <div class="question-header">
+        <span id="qCounter">Tanong 1 ng 50</span>
+        <span id="qCategory" style="color: var(--primary);">Kaligirang Pangkasaysayan</span>
+      </div>
+
+      <div id="qContext" class="context-box hidden"></div>
+      <div id="qText" class="question-text"></div>
+      <div id="optionsContainer" class="options-list"></div>
+
+      <div class="nav-controls">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Nakaraan</button>
+        <button class="btn" id="nextBtn" onclick="nextQuestion()">Susunod →</button>
+      </div>
+    </div>
+
+    <div class="palette-card">
+      <div style="font-weight: 700; font-size: 0.95rem; color: var(--primary);" id="studentBadge">Mag-aaral</div>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem;" id="answeredCount">Nasagutan: 0 / 50</div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <button class="btn btn-accent" onclick="confirmSubmit()" style="width: 100%; margin-top: 0.5rem;">
+        Ipasa ang Pagsusulit
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="card hidden">
+    <div class="result-summary">
+      <span class="badge">NATAPOS NA ANG PAGSUSULIT</span>
+      <h2 id="resStudentName" style="color: var(--primary); margin-bottom: 0.25rem;"></h2>
+      <p id="resStudentMeta" style="color: var(--muted); margin-bottom: 1.5rem;"></p>
+
+      <div class="score-circle">
+        <div class="score-num" id="scoreNum">0</div>
+        <div class="score-total">mula sa 50</div>
+      </div>
+
+      <p id="scoreFeedback" style="font-weight: 600; font-size: 1.05rem; max-width: 600px; margin: 0 auto 1.5rem;"></p>
+      <div style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 8px; display: inline-block; font-size: 0.85rem; color: #475569; margin-bottom: 1.5rem;">
+        Naka-lock na ang pagsusulit na ito para sa iyong pangalan at device upang mapanatili ang integridad ng pagsusulit.
+      </div>
+    </div>
+
+    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 1.5rem 0;">
+    <h3 style="margin-bottom: 1rem; color: var(--primary);">Pagsusuri ng Iyong mga Sagot (Reviewer)</h3>
+    <div id="reviewContainer"></div>
+  </div>
+
+</div>
+
+<script>
+// Context blocks shared across grouped items
+const CONTEXTS = {
+  tula: `<h4>Basahin ang kontemporanyong tula: "Liham Mula sa Kalsada" ni A.L. Santos</h4>
+    <p style="font-size:0.85rem; color:#475569; margin-bottom:0.5rem;">(Isipin ang mga batang lansangan malapit sa Sorsogon City Pier at Rompeolas habang binabasa ang tula)</p>
+    <div class="poem-text">Hindi kami numero sa iyong ulat,
+Na binabasa tuwing umaga sa harap ng kape.
+Kami ang mga aninong naglalakad sa ilalim ng tulay,
+Bitbit ang sako ng mga pangarap na kinakalawang.
+
+Ang bawat barya na nahuhulog sa aming lata,
+Ay tunog ng pag-asang unti-unting nababasag;
+Habang ang mga gusali sa aming paligid,
+Ay patuloy na humahalik sa maaliwalas na langit.
+
+Huwag mo kaming tingnan nang may awa,
+Ang kailangan namin ay pantay na lupa;
+Kung saan ang aming mga paa ay makatatayo,
+Nang hindi natatakot na itaboy ng hangin.</div>`,
+
+  dagli: `<h4>Basahin ang kontemporanyong dagli: "Burado" ni J.M. Reyes</h4>
+    <p style="margin-bottom:0.5rem;">Maingay ang kantina ng Pambansang Mataas na Paaralan ng Sorsogon habang nakatutok si Leo sa iskrin ng kanyang selpon. Sa group chat ng kanilang seksyon, sunod-sunod ang mga meme at mapanlait na komento tungkol sa bagong lipat nilang kaklase mula sa Gubat na si Carlo, na mag-isang kumakain sa sulok.</p>
+    <p style="margin-bottom:0.5rem;">Nag-type si Leo ng isang nakakatawang hirit upang makisabay sa tawanan ng mga kabarkada. Nakatapat na ang kanyang hinlalaki sa <em>Send</em>.</p>
+    <p style="margin-bottom:0.5rem;">Napatingin siya sa sulok. Nakita niyang nakayuko si Carlo habang pinupunasan ang luha sa pisngi, hawak ang nanginginig na selpon.</p>
+    <p>Ibinalik ni Leo ang tingin sa kanyang iskrin, binura ang bawat letra ng kanyang komento, at tumayo bitbit ang kanyang baong linagpang patungo sa mesang kinauupuan ni Carlo.</p>`,
+
+  poster: `<h4>Suriin ang Tekstong Biswal (Poster ng Pelikulang "An Inconvenient Love")</h4>
+    <div class="poster-visual">
+      <div class="poster-banner">FOR A LIMITED TIME ONLY</div>
+      <div class="poster-grid">
+        <div class="poster-char">
+          <strong>Donny Pangilinan</strong><br>
+          <span style="font-size:0.8rem; color:#cbd5e1;">Kasuotan: Kaswal na polo, maayos na pantalon, at salamin; nakatalungko sa semento sa harap ng convenience store.</span>
+        </div>
+        <div class="poster-char">
+          <strong>Belle Mariano</strong><br>
+          <span style="font-size:0.8rem; color:#cbd5e1;">Kasuotan: Uniporme at apron ng tindahan na may ID; nakatalungko sa semento sa labas ng convenience store.</span>
+        </div>
+      </div>
+      <div class="poster-tagline">Tagline: "LOVE WITH NO EXPIRATION." • Showing in Cinemas November 23</div>
+    </div>`,
+
+  sinopsis: `<h4>Basahin ang Sinopsis ng Pelikulang "Green Bones" (2024) — Direksyon: Zig Dulay</h4>
+    <p style="margin-bottom:0.5rem;"><strong>Sinopsis at Konteksto:</strong> Ang kuwento ay nakasentro kay Domingo Zamora, isang bilanggo na nakatakda nang makalaya matapos ang matagal na pagkakakulong dahil sa pagpatay sa kanyang kapatid. Naniniwala ang isang baguhang prison guard na si Xavier na si Domingo ay isang masamang tao na hindi karapat-dapat bigyan ng ikalawang pagkakataon. Sa pamamagitan ng masusing pagmamasid, unti-unting natuklasan ni Xavier ang katotohanan sa likod ng krimen at ang kabutihang ginagawa ni Domingo sa loob ng piitan. Ayon sa paniniwala sa kuwento, ang pagkakaroon ng 'berdeng buto' (green bones) sa abo ng isang namatay ay patunay ng kanyang busilak na kabutihan.</p>
+    <p><strong>Susing Diyalogo (Domingo Zamora):</strong> <em>"Hindi ang kulay ng suot namin o ang rehas na nakapalibot sa amin ang nagsasabi kung sino kami. Ang tunay na kabutihan ay nakikita sa mga ginagawa mo kapag walang ibang nakatingin."</em></p>`,
+
+  graph: `<h4>Suriin ang Tekstong Biswal (Bar Graph): Sarbey sa Kasanayan sa Pagbasa ng mga Mag-aaral sa Sorsogon</h4>
+    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:0.9rem; margin-top:0.5rem;">
+      <div style="text-align:center; font-weight:700; color:#1e3a8a; font-size:0.92rem; margin-bottom:0.5rem;">
+        Mga Pangunahing Salik na Nakaaapekto sa Pagbasa sa Filipino (Baitang 10, N = 200)
+      </div>
+      <svg viewBox="0 0 560 215" style="width:100%; height:auto; display:block;">
+        <!-- Grid lines -->
+        <line x1="210" y1="15" x2="210" y2="175" stroke="#334155" stroke-width="1.5"/>
+        <line x1="270" y1="15" x2="270" y2="175" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+        <line x1="330" y1="15" x2="330" y2="175" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+        <line x1="390" y1="15" x2="390" y2="175" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+        <line x1="450" y1="15" x2="450" y2="175" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+        <line x1="510" y1="15" x2="510" y2="175" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+
+        <!-- Bars (width = pct * 3) -->
+        <text x="202" y="34" text-anchor="end" font-size="11" fill="#1f2937">Kakulangan sa Malalim na Bokabularyo</text>
+        <rect x="210" y="20" width="255" height="20" fill="#1e40af"/>
+        <text x="472" y="34" font-size="11" font-weight="bold" fill="#1e40af">85%</text>
+
+        <text x="202" y="66" text-anchor="end" font-size="11" fill="#1f2937">Impluwensya ng Social Media at Gadget</text>
+        <rect x="210" y="52" width="216" height="20" fill="#1d4ed8"/>
+        <text x="433" y="66" font-size="11" font-weight="bold" fill="#1d4ed8">72%</text>
+
+        <text x="202" y="98" text-anchor="end" font-size="11" fill="#1f2937">Kakulangan sa Kawili-wiling Babasahin</text>
+        <rect x="210" y="84" width="180" height="20" fill="#2563eb"/>
+        <text x="397" y="98" font-size="11" font-weight="bold" fill="#2563eb">60%</text>
+
+        <text x="202" y="130" text-anchor="end" font-size="11" fill="#1f2937">Kawalan ng Tahimik na Lugar sa Pagbasa</text>
+        <rect x="210" y="116" width="135" height="20" fill="#3b82f6"/>
+        <text x="352" y="130" font-size="11" font-weight="bold" fill="#3b82f6">45%</text>
+
+        <text x="202" y="162" text-anchor="end" font-size="11" fill="#1f2937">Kakulangan sa Gabay ng Magulang</text>
+        <rect x="210" y="148" width="90" height="20" fill="#60a5fa"/>
+        <text x="307" y="162" font-size="11" font-weight="bold" fill="#2563eb">30%</text>
+
+        <!-- X Axis Labels -->
+        <text x="210" y="190" text-anchor="middle" font-size="10" fill="#475569">0</text>
+        <text x="270" y="190" text-anchor="middle" font-size="10" fill="#475569">20</text>
+        <text x="330" y="190" text-anchor="middle" font-size="10" fill="#475569">40</text>
+        <text x="390" y="190" text-anchor="middle" font-size="10" fill="#475569">60</text>
+        <text x="450" y="190" text-anchor="middle" font-size="10" fill="#475569">80</text>
+        <text x="510" y="190" text-anchor="middle" font-size="10" fill="#475569">100</text>
+        <text x="360" y="208" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Porsyento ng mga Mag-aaral (%)</text>
+      </svg>
+      <p style="font-size:0.78rem; color:#475569; margin-top:0.35rem;">
+        <strong>Paalala sa Datos:</strong> Ang sarbey ay isinagawa sa 200 mag-aaral ng Baitang 10 (N = 200). Pinayagan ang mga kalahok na pumili ng higit sa isang salik (multiple responses). Pinagkunan: Pampaaralang Sarbey sa Kasanayan sa Pagbasa, 2026.
+      </p>
+    </div>`
+};
+
+// All 50 items contextualized for Grade 10 Sorsoganon learners
+const QUESTIONS = [
+  {
+    id: 1,
+    cat: "Kaligirang Pangkasaysayan",
+    q: "Sa anong panahon ng kasaysayan naging pangunahing paksa ang pananampalataya sa kalikasan at naipasa ang mga akda gaya ng mga lumang alamat ng Bulkang Bulusan sa pamamagitan ng pasalitang tradisyon o salindila ng mga babaylan at matatanda sa tribo?",
+    options: [
+      "Panahon ng Pananakop ng mga Amerikano",
+      "Panahon ng Pananakop ng mga Kastila",
+      "Panahon ng Propagandista at Himagsikan",
+      "Panahon ng Pre-Kolonyal at Katutubo"
+    ],
+    ans: 3
+  },
+  {
+    id: 2,
+    cat: "Mga Manunulat sa Kontemporaryong Panahon",
+    q: "Sino sa mga sumusunod na manunulat ng makabagong panahon—na tubong Bicol at ipinagmamalaki ng rehiyon—ang ginawaran ng parangal na Pambansang Alagad ng Sining noong 2022 at may-akda ng nobelang Para Kay B?",
+    options: [
+      "Lualhati Bautista",
+      "Norman Wilwayco",
+      "Ricky Lee",
+      "Eros Atalia"
+    ],
+    ans: 2
+  },
+  {
+    id: 3,
+    cat: "Gawad Pampanitikan",
+    q: "Nais ni Maya, isang mag-aaral mula sa Lungsod ng Sorsogon, na ilahok ang kanyang hindi pa nailalathalang manuskrito ng isang nobelang pambata na nakasulat sa katutubong wika. Aling gawad pampanitikan ang pinakaangkop niyang salihan batay sa saklaw at patakaran nito?",
+    options: [
+      "Palanca Awards dahil tumatanggap ito ng mga hindi pa naipapalimbag na manuskrito.",
+      "Gawad Talaang Ginto dahil nakatuon ito sa pagpapayaman ng mga katutubong wika sa bansa.",
+      "National Book Awards dahil tumatanggap ito ng mga nobelang nakasulat sa rehiyonal na wika.",
+      "CCP Literary Grants dahil para lamang ito sa mga nakalimbag nang aklat ng mga kabataan."
+    ],
+    ans: 0
+  },
+  {
+    id: 4,
+    cat: "Kaligirang Pangkasaysayan",
+    q: "Kung ikaw ay isang manunulat sa Sorsogon noong Panahon ng Batas Militar (1970s–1980s) na nais isiwalat ang kahirapan ng mga magsasaka ng abaka at niyog nang hindi naaaresto ng mga militar, anong estratehiya mula sa aralin ang iyong gagamitin?",
+    options: [
+      "Pagsulat ng mga romantikong kuwento tungkol sa buhay ng mga hari at reyna",
+      "Paggamit ng malalim na simbolismo sa mga tula upang makaiwas sa sensura",
+      "Paglilimbag ng mga aklat sa wikang Ingles upang hindi maunawaan ng masa",
+      "Pagtatanghal ng mga senakulo at pasyon sa harap ng mga simbahan sa bayan"
+    ],
+    ans: 1
+  },
+  {
+    id: 5,
+    cat: "Kontemporaryong Panitikan",
+    q: "Nais ni Carlo, isang Grade 10 student sa SNHS, na sumulat ng isang akdang pampanitikan na agad mababasa ng kapwa niya kabataan at malayang tumatalakay sa usapin ng mental health at LGBTQ+ gamit ang wikang Taglish. Sa anong panahon at anyo pinakaangkop ang kanyang proyekto?",
+    options: [
+      "Kontemporaryong Panahon sa pamamagitan ng Wattpad at mga blog",
+      "Panahon ng Amerikano sa pamamagitan ng sarswela at maikling kuwento",
+      "Panahon ng Propaganda sa pamamagitan ng sanaysay at nobelang pampolitika",
+      "Panahon ng Katutubo sa pamamagitan ng epiko at mga kuwentong-bayan"
+    ],
+    ans: 0
+  },
+  {
+    id: 6,
+    cat: "Estilo ng Manunulat",
+    q: "Sa isang talakayan sa klase sa Filipino 10, binanggit ng iyong kamag-aral ang linyang “Masarap maging tao, mahirap magpakatao” mula sa akda ni Eros Atalia. Paano mo mailalapat ang estilo ng may-akdang ito sa pagsusuri ng modernong relasyon at moralidad?",
+    options: [
+      "Sa pamamagitan ng seryoso at pormal na sanaysay tungkol sa kasaysayan ng batas sa bansa.",
+      "Sa pamamagitan ng pagsulat ng mga tradisyonal na haiku at tanaga tungkol sa kalikasan.",
+      "Sa pamamagitan ng paggamit ng satira, ironya, at katatawanan upang mamuna sa lipunan.",
+      "Sa pamamagitan ng paglikha ng mga kathang-isip na superhero na nagtatanggol sa bayan."
+    ],
+    ans: 2
+  },
+  {
+    id: 7,
+    cat: "Estilo ng Manunulat",
+    q: "Paghambingin ang estilo nina Bob Ong (ABNKKBSNPLKo?!) at Manix Abrera (Kikomachine Komix). Ano ang pangunahing pagkakatulad ng dalawang manunulat na ito sa paglalarawan ng karanasang Pilipino, kabilang ang buhay-estudyante sa mga pampublikong paaralan?",
+    options: [
+      "Kapwa sila gumagamit ng visual storytelling at mga guhit upang ipakita ang buhay-estudyante.",
+      "Kapwa sila nagtatago sa likod ng alyas upang mapanatiling lihim ang kanilang pagkakakilanlan.",
+      "Kapwa sila nakatuon sa mga trahedya at sikolohikal na epekto ng pangingibang-bansa ng mga OFW.",
+      "Kapwa sila gumagamit ng humor upang magbigay ng malalim na pagninilay sa buhay."
+    ],
+    ans: 3
+  },
+  {
+    id: 8,
+    cat: "Kaligirang Pangkasaysayan",
+    q: "Bakit tinaguriang “Ginintuang Panahon ng Panitikang Tagalog” ang Panahon ng Hapon sa kabila ng kahirapan at karahasang dulot ng digmaan?",
+    options: [
+      "Dahil nagbigay ng malaking gantimpala ang mga Hapones sa mga manunulat na Pilipino.",
+      "Dahil nagtayo ng maraming palimbagan ang pamahalaan upang maglabas ng mga nobela.",
+      "Dahil ipinagbawal ang wikang Ingles kaya muling umunlad ang katutubong wika.",
+      "Dahil malayang nakapagsulat ang mga Pilipino tungkol sa kalupitan ng mga mananakop."
+    ],
+    ans: 2
+  },
+  {
+    id: 9,
+    cat: "Kaligirang Pangkasaysayan",
+    q: "Suriin ang konseptong Sensura sa panahon ng pananakop at diktadurya. Paano nito naaapektuhan ang daloy ng panitikan sa isang lipunan?",
+    options: [
+      "Pinabibilis nito ang paglilimbag ng mga aklat upang makarating agad sa mga mambabasa.",
+      "Hinahadlangan nito ang malayang pagpapahayag ng mga kaisipang laban sa pamahalaan.",
+      "Hinihikayat nito ang mga manunulat na gumamit ng banyagang wika sa kanilang mga tula.",
+      "Pinapalawak nito ang paksa ng mga akda upang masaklaw ang buhay ng mga mamamayan."
+    ],
+    ans: 1
+  },
+  {
+    id: 10,
+    cat: "Kontemporaryong Panitikan",
+    q: "Paano binago ng akdang Ang Kagila-gilalas na Pakikipagsapalaran ni Zsazsa Zaturnnah ni Carlo Vergara ang tradisyonal na imahe ng kabayanihan sa panitikang Pilipino?",
+    options: [
+      "Ipinakita nito na tanging mga mandirigmang may kakaibang lakas ang maaaring maging bayani.",
+      "Ginamit nito ang subersibong komiks upang talakayin ang gender at LGBTQ+ rights nang satirikal.",
+      "Ibinalik nito ang mga lumang alamat tungkol sa mga diyos at diyosa ng kalikasan noong unang panahon.",
+      "Binigyang-diin nito ang kahalagahan ng pormal na edukasyon sa paglutas ng mga krimen sa lungsod."
+    ],
+    ans: 1
+  },
+  {
+    id: 11,
+    cat: "Kontemporaryong Panitikan",
+    q: "Bakit naging matagumpay sa mga kabataang Sorsoganon at sa buong bansa ang mga akdang nagsimula sa Wattpad gaya ng Diary ng Panget at She’s Dating the Gangster hanggang sa maisapelikula ang mga ito?",
+    options: [
+      "Dahil nakabuo sila ng malakas na koneksyon sa kabataan gamit ang magaan at napapanahong wika.",
+      "Dahil gumamit ang mga may-akda ng malalalim na talinghaga at pormal na wikang pampanitikan.",
+      "Dahil sinuportahan ng Komisyon sa Wikang Filipino ang pagpapalabas ng mga ito sa sinehan.",
+      "Dahil nakatuon ang kanilang mga kuwento sa madilim na realidad at kahirapan sa mga lungsod."
+    ],
+    ans: 0
+  },
+  {
+    id: 12,
+    cat: "Paglalapat sa Kontemporaryong Midyum",
+    q: "Kung bubuo ka ng isang kampanyang pampanitikan para sa mga kabataan ng Sorsogon ngayon na pinagsasama ang diwa ng Panahon ng Propaganda at ang midyum ng Makabagong Henerasyon, alin sa mga sumusunod ang pinakaangkop na proyekto?",
+    options: [
+      "Paglilimbag ng mga lihim na polyeto na ipamimigay sa mga simbahan tuwing araw ng Linggo",
+      "Pagsulat ng mga haiku at tanaga sa biyas ng kawayan tungkol sa kagandahan ng kalikasan",
+      "Pagsasagawa ng sabayang pagbigkas ng mga katutubong bugtong at salawikain sa loob ng silid-aralan",
+      "Paglikha ng serye ng spoken word videos sa TikTok tungkol sa katiwalian at pagmamahal sa bayan"
+    ],
+    ans: 3
+  },
+  {
+    id: 13,
+    cat: "Pagsusuri ng Tayutay",
+    q: "Tukuyin at ipaliwanag ang uri ng tayutay sa pahayag: \"Ang mabilis na paglaganap ng deepfake at pekeng balita sa social media ay isang lason na unti-unting pumapatay sa kamalayan ng kabataang Sorsoganon.\"",
+    options: [
+      "Nangingibabaw ang pagwawangis dahil tuwirang tinukoy ang disimpormasyon bilang isang nakamamatay na lason upang bigyang-diin ang panganib nito.",
+      "Nangingibabaw ang pagtatao dahil binigyan ng kakayahang pumatay ang mga pekeng balita na tila isang kriminal na nagtatago sa likod ng iskrin.",
+      "Nangingibabaw ang pagtutulad dahil ikinukumpara nito ang epekto ng social media sa isang sakit na unti-unting sumisira sa kaisipan ng mag-aaral.",
+      "Nangingibabaw ang pagmamalabis dahil eksaherado nitong sinasabi na namamatay ang mga kabataan dahil lamang sa panonood ng mga pekeng video."
+    ],
+    ans: 0
+  },
+  {
+    id: 14,
+    cat: "Pagsusuri ng Tayutay",
+    q: "Tukuyin at ipaliwanag ang uri ng tayutay sa pahayag: \"Katarungan, kailan ka ba tuluyang bababa mula sa iyong matayog na trono upang dinggin ang daing ng mga mangingisda sa Sorsogon Bay at West Philippine Sea?\"",
+    options: [
+      "Ito ay pagtatao dahil binigyan ng trono at kakayahang bumaba ang katarungan upang kumilos at tumulong sa mga inaaping mangingisda.",
+      "Ito ay pagmamalabis dahil inilalarawan nito ang napakataas na posisyon ng batas na imposibleng maabot ng mga ordinaryong mamamayan.",
+      "Ito ay pagwawangis dahil tuwirang inihahambing ang hustisya sa isang makapangyarihang hari na nakaupo sa isang napakatayog na luklukan.",
+      "Ito ay pagtawag dahil kinakausap nang harapan ang isang abstraktong konsepto na tila isang buhay na nilalang na may kakayahang sumagot."
+    ],
+    ans: 3
+  },
+  {
+    id: 15,
+    cat: "Pagsusuri ng Tayutay",
+    q: "Tukuyin at ipaliwanag ang uri ng tayutay sa pahayag: \"Sa tindi ng init na dala ng heat index ngayong tag-init sa kabayanan ng Sorsogon, halos matunaw na ang aspalto sa kalsada at kumulo ang dugo sa ugat ng mga mananakay.\"",
+    options: [
+      "Gumamit ng pagtatao upang ipakita na ang kalsada at ang dugo ng tao ay may sariling buhay na tumutugon sa pagbabago ng panahon.",
+      "Gumamit ng pagmamalabis upang idiin ang sukdulang hirap na nararanasan ng mga tao sa pamamagitan ng eksaheradong paglalarawan sa init.",
+      "Gumamit ng pagtutulad upang ikumpara ang temperatura sa lansangan sa isang kumukulong tubig na nagpapaso sa balat ng mga naglalakad.",
+      "Gumamit ng pagwawangis upang tuwirang tukuyin ang pagkainis ng mga pasahero bilang isang mainit na likidong dumadaloy sa kanilang katawan."
+    ],
+    ans: 1
+  },
+  {
+    id: 16,
+    cat: "Pagsusuri ng Tayutay",
+    q: "Tukuyin at ipaliwanag ang uri ng tayutay sa pahayag: \"Ang makabagong Artificial Intelligence sa silid-aralan ay kawangis ng isang matalas na tabak na maaaring magpanday o sumira sa talino ng mag-aaral.\"",
+    options: [
+      "Mabisa ang pagwawangis rito dahil tuwirang itinuring ang teknolohiya bilang isang sandata na nagbabanta sa kinabukasan ng mga kabataan.",
+      "Mabisa ang pagtatao rito dahil binigyan ng kakayahang magpanday at sumira ang isang programa sa kompyuter na walang sariling isip.",
+      "Mabisa ang pagtutulad rito dahil ginamit ang salitang 'kawangis' upang timbangin ang dalawang magkasalungat na epekto ng teknolohiya sa pag-aaral.",
+      "Mabisa ang pagmamalabis rito dahil pinalalaki nito ang panganib ng paggamit ng makabagong aplikasyon sa loob ng mga pampublikong paaralan."
+    ],
+    ans: 2
+  },
+  {
+    id: 17,
+    cat: "Pagsusuri ng Tayutay",
+    q: "Tukuyin at ipaliwanag ang uri ng tayutay sa pahayag: \"Sa bawat pagputol ng puno sa kabundukan ng Bulusan at Bacon para sa mga huwad na kaunlaran, sumisigaw sa sakit ang lupang tinubuan.\"",
+    options: [
+      "Ito ay pagtawag dahil nananawagan ang kalikasan sa mga mamamayan na itigil na ang pagmimina at pagputol ng mga puno sa kagubatan.",
+      "Ito ay pagmamalabis dahil imposibleng makarinig ng sigaw mula sa lupa kapag pinuputol ang mga punongkahoy sa matataas na kabundukan.",
+      "Ito ay pagwawangis dahil tuwirang inihahambing ang mga proyekto sa kabundukan sa isang matalas na sandatang sumusugat sa kalikasan.",
+      "Ito ay pagtatao dahil inilapat ang gawi at damdamin ng tao sa lupa upang gisingin ang konsensya ng mga sumisira sa likas na yaman."
+    ],
+    ans: 3
+  },
+  {
+    id: 18,
+    cat: "Pagsusuri ng Kontemporaryong Tula",
+    contextKey: "tula",
+    q: "Batay sa binasang tula na \"Liham Mula sa Kalsada\", anong larawang-diwa (imahen) ang ipinapakita sa pagtatabi ng lata ng barya at ng matataas na gusali sa ikalawang saknong?",
+    options: [
+      "Ang malaking agwat sa pagitan ng mayayaman at mahihirap sa lipunan.",
+      "Ang pagtutulungan ng mga negosyante at ng mga pulubi sa kalsada.",
+      "Ang kagandahan ng lungsod kapag sumisikat na ang araw sa umaga.",
+      "Ang ingay ng mga sasakyan at mga taong naglalakad sa ilalim ng tulay."
+    ],
+    ans: 0
+  },
+  {
+    id: 19,
+    cat: "Pagsusuri ng Kontemporaryong Tula",
+    contextKey: "tula",
+    q: "Ano ang sinisimbolo ng 'mga gusaling patuloy na humahalik sa maaliwalas na langit' sa ikalawang saknong ng tulang \"Liham Mula sa Kalsada\"?",
+    options: [
+      "Ang pagiging malapit ng mga tao sa Diyos sa kabila ng kahirapan.",
+      "Ang pagtatayo ng mga bagong tirahan para sa mga walang bahay.",
+      "Ang mabilis na pag-unlad at kayamanan ng iilang nasa kapangyarihan.",
+      "Ang pagkasira ng kalikasan dahil sa dami ng mga gusali sa lungsod."
+    ],
+    ans: 2
+  },
+  {
+    id: 20,
+    cat: "Pagsusuri ng Kontemporaryong Tula",
+    contextKey: "tula",
+    q: "Ano ang ipinahihiwatig ng talinghagang 'sako ng mga pangarap na kinakalawang' sa unang saknong ng tula?",
+    options: [
+      "Mga lumang bakal na kinokolekta ng mga nangangalakal sa daan.",
+      "Mga mithiin sa buhay na matagal nang napabayaan at hindi natutupad.",
+      "Mga mabibigat na dalahin na nagpapahirap sa paglalakad ng tao.",
+      "Mga bagong pag-asa na unti-unting nabubuo sa tulong ng iba."
+    ],
+    ans: 1
+  },
+  {
+    id: 21,
+    cat: "Pagsusuri ng Kontemporaryong Tula",
+    contextKey: "tula",
+    q: "Bilang isang mag-aaral na Sorsoganon, paano mo pinakamabisang matutugunan ang panawagan ng persona sa huling saknong ng tulang \"Liham Mula sa Kalsada\"?",
+    options: [
+      "Magbigay ng barya sa bawat pulubing makikita sa lansangan araw-araw.",
+      "Ibahagi sa social media ang larawan ng mga mahihirap upang kaawaan sila.",
+      "Igalang ang kanilang pagkatao at suportahan ang makatarungang programa.",
+      "Iwasan ang pagdaan sa ilalim ng tulay upang hindi makita ang kanilang hirap."
+    ],
+    ans: 2
+  },
+  {
+    id: 22,
+    cat: "Pagsusuri ng Dagli",
+    contextKey: "dagli",
+    q: "Batay sa dagling \"Burado\", paano ginamit ng may-akda ang kontras sa tagpuan ('maingay na kantina' laban sa 'sulok') upang palitawin ang emosyonal na kalagayan ng mga tauhan?",
+    options: [
+      "Ipinapakita nito na ang pisikal na ingay ng paligid ay mabisang pantakip sa masamang gawain.",
+      "Pinapahiwatig na maaaring makaramdam ng matinding pag-iisa sa gitna ng karamihan.",
+      "Nagpapahiwatig ito na ang mga mag-aaral ay mas malayang nakapag-iisip kapag nasa tahimik na lugar.",
+      "Ipinapakita nito na ang paggamit ng selpon ay nagdudulot ng pagkakawatak-watak ng mga mag-aaral."
+    ],
+    ans: 1
+  },
+  {
+    id: 23,
+    cat: "Pagsusuri ng Dagli",
+    contextKey: "dagli",
+    q: "Anong uri ng tunggalian ang nangingibabaw sa kabuuan ng dagling \"Burado\" at paano ito nagbabago sa pagtatapos ng kuwento?",
+    options: [
+      "Mula sa tao laban sa tao ay naging tao laban sa kalikasan dahil sa tindi ng emosyong bumalot sa kantina.",
+      "Mula sa tao laban sa lipunan ay naging tao laban sa sarili matapos makita ang reaksyon ng binubulas.",
+      "Mula sa panloob na pakikiayon sa grupo ay nauwi sa tao laban sa tao nang labanan ang barkada.",
+      "Mula sa pisikal na pag-iwas sa gulo ay nauwi sa direktang pakikipag-away ni Leo sa kanyang kaklase."
+    ],
+    ans: 1
+  },
+  {
+    id: 24,
+    cat: "Pagsusuri ng Dagli",
+    contextKey: "dagli",
+    q: "Sa konteksto ng digital citizenship ng mga kabataan ngayon, anong kritikal na mensahe ang nais iparating ng dagling \"Burado\"?",
+    options: [
+      "Ang pananahimik sa gitna ng online bullying ay sapat na upang mapanatili ang kapayapaan sa loob ng paaralan.",
+      "Ang pagiging bahagi ng isang group chat ay nangangailangan ng pag-iingat upang hindi mahuli ng mga awtoridad.",
+      "Ang tunay na empatiya ay nasusukat sa kakayahang bumitiw sa nakasanayang grupo upang panigan ang tama.",
+      "Ang paggamit ng mga meme ay dapat ipagbawal sa lahat ng paaralan upang maiwasan ang pagkakasakitan ng loob."
+    ],
+    ans: 2
+  },
+  {
+    id: 25,
+    cat: "Pagsusuri ng Dagli",
+    contextKey: "dagli",
+    q: "Kung bibigyan ng karugtong ang dagli pagkatapos umupo ni Leo sa mesa ni Carlo, alin sa mga sumusunod ang pinakamakakatotohanang tunggalian na maaari niyang harapin?",
+    options: [
+      "Ang posibleng pagtatakwil at pangungutya sa kanya ng barkada dahil sa pagpanig niya kay Carlo.",
+      "Ang pagpapatawag sa kanya ng punongguro dahil sa paglabag niya sa patakaran sa paggamit ng selpon.",
+      "Ang pagtanggi ni Carlo sa kanyang tulong dahil mas gusto nitong mapag-isa at huwag makipagkaibigan.",
+      "Ang paghingi ng tawad ng lahat ng kaklase sa group chat matapos nilang makita ang ginawa ni Leo."
+    ],
+    ans: 0
+  },
+  {
+    id: 26,
+    cat: "Elemento ng Pelikula",
+    q: "Sa makabagong panahon ng mga streaming platforms tulad ng Netflix, Amazon Prime, at iWantTFC, paano nagbago ang karanasan ng mga manonood sa Sorsogon (kahit walang malaking sinehan sa bayan noon) kumpara sa dati-rating panonood sa sinehan at telebisyon?",
+    options: [
+      "Nabawasan ang kalidad ng tunog at biswal ng mga pelikulang Pilipino dahil sa mabilis na pag-upload ng mga ito sa internet.",
+      "Naging mas mahal at mahirap ang panonood ng mga pelikula para sa mga kabataan kumpara sa panonood sa malalaking sinehan.",
+      "Nawala na ang pangangailangan sa mga direktor at artista dahil ang makabagong teknolohiya na ang gumagawa ng buong kuwento.",
+      "Nagkaroon ng malayang access ang mga manonood anumang oras at kahit saan sa halip na nakatali sa nakaiskedyul na palabas."
+    ],
+    ans: 3
+  },
+  {
+    id: 27,
+    cat: "Elemento ng Pelikula",
+    q: "Sa isang eksena kung saan ang bida ay nakatingin sa salamin sa isang madilim na silid at tanging ang sinag mula sa bintana ang tumatama sa kanyang mukha upang ipakita ang kanyang pagdududa, anong elemento ng pelikula ang mabisang ginamit?",
+    options: [
+      "Editing dahil pinagdugtong nito ang magkakaibang kuha upang mapabilis ang daloy ng pangyayari.",
+      "Disenyong Pamproduksyon dahil ipinakita nito ang katayuan sa buhay ng tauhan sa loob ng bahay.",
+      "Pag-iilaw dahil ginamit ito upang magtago ng detalye at bumuo ng emosyon o mood sa eksena.",
+      "Iskrip dahil nakasulat dito ang lahat ng mahahabang linya na dapat bigkasin ng artista."
+    ],
+    ans: 2
+  },
+  {
+    id: 28,
+    cat: "Elemento ng Pelikula",
+    q: "Kung nais ng direktor na iparamdam sa mga manonood na ang isang tauhan ay makapangyarihan, matayog, at nakatataas sa iba, aling teknikal na aspekto ng sinematograpiya ang pinakaangkop niyang gamitin?",
+    options: [
+      "Bird's eye view upang makita mula sa itaas kung gaano kaliit ang tauhan sa gitna ng malawak na kapaligiran.",
+      "Worm's eye view upang tingalain mula sa ibaba ang tauhan at palitawin ang kanyang lakas at awtoridad sa eksena.",
+      "Fast-paced editing upang mabilis na magpalipat-lipat ang kamera sa iba't ibang mukha ng mga taong nakapaligid sa kanya.",
+      "Background music na malungkot at mabagal upang maantig ang damdamin ng mga manonood habang siya ay nagsasalita."
+    ],
+    ans: 1
+  },
+  {
+    id: 29,
+    cat: "Elemento ng Pelikula",
+    q: "Paano nakatutulong ang Disenyong Pamproduksyon (set, props, at kasuotan) sa pagiging makatotohanan ng isang pelikula tungkol sa Kasanggayahan Festival o kasaysayan ng Sorsogon?",
+    options: [
+      "Nagpapakita ito ng tiyak na panahon, atmospera, at katayuan sa buhay ng mga tauhan upang magmukhang totoo ang mundo ng kuwento.",
+      "Nagtatakda ito ng bilis o pacing ng kuwento sa pamamagitan ng pagputol at pagdudugtong ng mga nakuhang footage.",
+      "Nagbibigay ito ng gabay sa mga artista kung kailan sila dapat umiyak, tumawa, o magbitiw ng mga iconic na linya.",
+      "Nagdaragdag ito ng sound effects at musika na nagpapalutang sa emosyon ng mga manonood sa bawat madamdaming tagpo."
+    ],
+    ans: 0
+  },
+  {
+    id: 30,
+    cat: "Elemento ng Pelikula",
+    q: "Kung ang isang eksena ay may mabilis na pagpapalit-palit ng mga kuha (cuts) at sinabayan ng malakas at mabilis na tambol sa background, anong dalawang elemento ang nagtutulungan upang lumikha ng tensyon?",
+    options: [
+      "Iskrip at Diyalogo na naglalaman ng mahahabang paliwanag tungkol sa pinagmulan ng galit ng mga tauhan.",
+      "Pag-arte at Direksyon na nagpapaliwanag sa mga manonood kung bakit kailangang tumakbo ng pangunahing tauhan.",
+      "Tagpuan at Tauhan na nagpapakita ng pagkakaiba ng pananamit ng bida at kontrabida sa isang madilim na lugar.",
+      "Editing at Tunog/Musika na nagtatakda ng mabilis na pacing at nagpapalutang ng matinding damdamin sa eksena."
+    ],
+    ans: 3
+  },
+  {
+    id: 31,
+    cat: "Pagsusuri ng Tekstong Biswal (Poster)",
+    contextKey: "poster",
+    q: "Pansinin sa poster ang suot na uniporme at apron ni Belle Mariano at ang suot na kaswal na damit at salamin ni Donny Pangilinan. Anong estereotipo sa antas ng pamumuhay at uri ang ipinapakita rito?",
+    options: [
+      "Ang pagtatagpo ng dalawang magkaibang antas sa lipunan: isang manggagawang kumakayod at isang mula sa nakaririwasang pamilya.",
+      "Ang pagkakapantay-pantay ng sahod ng lahat ng kabataang nagtatrabaho nang part-time sa mga tindahan sa lungsod.",
+      "Ang pagiging tamad ng mga kabataang mayayaman na ayaw magtrabaho at nakatambay lamang sa harap ng mga tindahan.",
+      "Ang pagkakaiba ng hilig sa pananamit ng mga babae at lalaki kapag sila ay nagkikita sa labas ng kanilang paaralan."
+    ],
+    ans: 0
+  },
+  {
+    id: 32,
+    cat: "Pagsusuri ng Tekstong Biswal (Poster)",
+    contextKey: "poster",
+    q: "Ano ang ipinahihiwatig ng tagpuan sa likuran—isang convenience store na may karatula sa itaas na 'FOR A LIMITED TIME ONLY'?",
+    options: [
+      "Nagpapatunay ito na ang mga kabataan ngayon ay mahilig bumili ng mga pagkaing may diskwento sa mga tindahan.",
+      "Nagpapahiwatig ito na malapit nang magsara ang tindahan dahil sa kakulangan ng mga mamimili sa lugar na iyon.",
+      "Ipinapakita nito ang kultura ng kontraktuwalisasyon at pansamantalang trabaho na nararanasan ng mga kabataang manggagawa.",
+      "Ipinapakita nito na ang pagtatrabaho sa gabi ay mas mataas ang sahod kaysa sa pagtatrabaho sa umaga."
+    ],
+    ans: 2
+  },
+  {
+    id: 33,
+    cat: "Pagsusuri ng Tekstong Biswal (Poster)",
+    contextKey: "poster",
+    q: "Paano ginamit ang posisyon ng pagkakaupo (nakatalungko sa semento sa labas ng tindahan) upang ilarawan ang estereotipo sa edad ng mga tauhan?",
+    options: [
+      "Ipinapakita nito ang kawalan ng disiplina ng mga kabataan na umuupo na lamang kung saan-saan nang walang pakialam.",
+      "Inilalarawan nito ang pagiging impormal, malaya, at hindi nakakahon sa tradisyonal na pamantayan ng henerasyong Gen Z.",
+      "Nagpapahiwatig ito na walang sapat na upuan sa loob ng tindahan kaya napipilitang umupo sa labas ang mga empleyado.",
+      "Pinatutunayan nito na mahina ang katawan ng mga kabataan ngayon kaya madali silang mapagod sa pagtatayo."
+    ],
+    ans: 1
+  },
+  {
+    id: 34,
+    cat: "Pagsusuri ng Tekstong Biswal (Poster)",
+    contextKey: "poster",
+    q: "Sa konteksto ng estereotipo sa kasarian, paano inilalarawan ang papel ng babaeng tauhan sa poster na ito?",
+    options: [
+      "Bilang isang babaeng mahina at naghihintay ng lalaking mag-aahon sa kanya mula sa kahirapan.",
+      "Bilang isang masipag at independenteng kabataan na itinataguyod ang sarili at pangarap.",
+      "Bilang isang manggagawang napipilitan magtrabaho dahil pinabayaan siya ng kanyang mga magulang.",
+      "Bilang isang babaeng walang pangarap sa buhay kundi ang makahanap ng mayamang nobyo sa kanyang pinagtatrabahuhan."
+    ],
+    ans: 1
+  },
+  {
+    id: 35,
+    cat: "Pagsusuri ng Tekstong Biswal (Poster)",
+    contextKey: "poster",
+    q: "Kung ikaw ang naatasang graphic designer, aling kombinasyon ng mga bagong elementong biswal ang pinakamabisang ipapalit sa orihinal na poster upang makabuo ng mas malalim na simbolismo?",
+    options: [
+      "Palitan ang background ng madilim na ulap at gawing kulay itim at puti ang mga tauhan upang magmukhang isang trahedya ang kuwento.",
+      "Magdagdag ng malaking orasan sa gitna ng dalawang tauhan habang nakatali ang kanilang mga kamay ng pulang sinulid na unti-unting napuputol.",
+      "Tanggalin ang mga tauhan sa poster at ilagay na lamang ang pamagat ng pelikula sa malaking neon font upang maging moderno ang dating.",
+      "Gawing mas maliliit ang mga tauhan at punuin ang buong poster ng mga litrato ng pagkain at kape mula sa convenience store."
+    ],
+    ans: 1
+  },
+  {
+    id: 36,
+    cat: "Pagsusuri ng Sinopsis (Green Bones)",
+    contextKey: "sinopsis",
+    q: "Batay sa sinopsis ng \"Green Bones\", anong kaisipan tungkol sa paghuhusga sa kapwa ang direktang tinutuligsa ng karakter ni Xavier sa unang bahagi ng kuwento?",
+    options: [
+      "Ang pagtatakda ng permanenteng tatak sa isang indibidwal batay sa kanyang mga pagkakamali.",
+      "Ang pagbibigay ng labis na tiwala sa mga taong may magandang pananalita at maayos na pananamit.",
+      "Ang pagpapatawad sa mga taong nakagawa ng mabigat na kasalanan laban sa kanilang sariling pamilya.",
+      "Ang pagsunod sa patakaran ng institusyon nang hindi tinatanong kung ito ba ay makatarungan pa."
+    ],
+    ans: 0
+  },
+  {
+    id: 37,
+    cat: "Pagsusuri ng Sinopsis (Green Bones)",
+    contextKey: "sinopsis",
+    q: "Paano maiuugnay ang susing diyalogo ni Domingo sa karanasan ng mga mag-aaral na Sorsoganon sa paggamit ng social media ngayong 2026?",
+    options: [
+      "Maraming kabataan ang nagpopost ng kanilang pagtulong sa kapwa upang makakuha ng papuri at maraming likes.",
+      "Mas madaling makahanap ng mga tunay na kaibigan sa internet kaysa sa loob ng paaralan o komunidad.",
+      "Ang pagbabahagi ng personal na problema sa online ay nakatutulong upang gumaan ang bigat na nararamdaman.",
+      "Ang pagkakaroon ng maraming followers ay patunay na ang isang tao ay mabuti at pinagkakatiwalaan ng lahat."
+    ],
+    ans: 0
+  },
+  {
+    id: 38,
+    cat: "Pagsusuri ng Sinopsis (Green Bones)",
+    contextKey: "sinopsis",
+    q: "Ano ang simbolikong kahulugan ng 'green bones' o berdeng buto sa konteksto ng moralidad ng tao?",
+    options: [
+      "Ang pisikal na sakit na nakukuha ng mga bilanggo dahil sa kakulangan ng bitamina at sikat ng araw.",
+      "Ang pagiging kakaiba ng isang tao na may taglay na kapangyarihang baguhin ang kanyang kapalaran.",
+      "Ang swerteng dumarating sa buhay ng isang tao matapos niyang pagdusahan ang kanyang kasalanan.",
+      "Ang dalisay na kabutihan at malinis na konsensya na nananatili sa kabila ng panghuhusga ng lipunan."
+    ],
+    ans: 3
+  },
+  {
+    id: 39,
+    cat: "Pagsusuri ng Sinopsis (Green Bones)",
+    contextKey: "sinopsis",
+    q: "Sa iyong sariling pananaw, bakit madalas na nahihirapan ang lipunan na magbigay ng 'ikalawang pagkakataon' sa mga taong nagkamali o nakulong?",
+    options: [
+      "Dahil mas pinipili ng marami na tingnan ang kamalian kaysa unawain ang sanhi ng pagkakadapa.",
+      "Dahil walang sapat na batas na nagbibigay ng proteksyon sa mga taong nakalaya na mula sa bilangguan.",
+      "Dahil lahat ng taong nakagawa ng krimen ay hindi na magbabago kahit bigyan ng tulong ng gobyerno.",
+      "Dahil sa takot na mawalan ang mga tao ng trabaho kung makakasama nila ang mga dating bilanggo."
+    ],
+    ans: 0
+  },
+  {
+    id: 40,
+    cat: "Pagsusuri ng Sinopsis (Green Bones)",
+    contextKey: "sinopsis",
+    q: "Bilang isang mag-aaral, kung lilikha ka ng isang panukalang pamantayan sa pagkilala sa tunay na moralidad ng isang tao sa iyong pang-araw-araw na karanasan, alin ang pinakamabisang isulong?",
+    options: [
+      "\"Ang moralidad ng isang indibidwal ay nakabatay sa malinis na rekord sa batas at sa pagkilalang iginagawad sa kanya ng mga nakatataas sa komunidad.\"",
+      "\"Ang pagkakaroon ng magandang reputasyon sa harap ng maraming tao ang pinakamahalagang patunay na ang isang indibidwal ay namuhay nang marangal.\"",
+      "\"Ang tunay na kabutihan ay hindi nakikita sa mga titulong nakakabit sa pangalan ng tao, kundi sa mga tahimik na sakripisyong nakabaon sa kanyang pagkatao.\"",
+      "\"Ang nakaraang pagkakamali o pagkakakulong ng isang tao ay habambuhay nang magtatakda ng kanyang halaga at kakayahang gumawa ng mabuti.\""
+    ],
+    ans: 2
+  },
+  {
+    id: 41,
+    cat: "Pananaliksik",
+    q: "Alin sa mga sumusunod na pahayag ang pinakatumpak na naglalarawan sa pangunahing katuturan at kalikasan ng isang sistematikong pananaliksik?",
+    options: [
+      "Ito ay mabilisang pangangalap ng opinyon mula sa social media upang makabuo ng sikat na artikulo sa pahayagan.",
+      "Ito ay malikhaing pagsulat ng kathang-isip na kuwento batay sa sariling karanasan at imahinasyon ng isang manunulat.",
+      "Ito ay makaagham na pagtuklas at paglutas ng suliranin gamit ang masusing pagkalap at pagsusuri ng mga datos.",
+      "Ito ay simpleng pagbubuod ng mga lumang aklat upang makapagpasa ng kinakailangang proyekto sa paaralan."
+    ],
+    ans: 2
+  },
+  {
+    id: 42,
+    cat: "Etika sa Pananaliksik",
+    q: "Sa isang pangkatang pananaliksik ng Baitang 10 sa Sorsogon tungkol sa turismo sa Donsol at Matnog, napansin ni Carlo na ang datos na nakuha nila ay salungat sa kanilang inaasahang resulta. Ano ang dapat gawin ng isang responsableng mananaliksik?",
+    options: [
+      "Itago ang nakalap na datos at gumawa ng bagong talatanungan hanggang makuha ang nais na sagot.",
+      "Iulat nang tapat ang aktwal na resulta at ipaliwanag ang mga posibleng dahilan ng pagkakaiba nito.",
+      "Palitan ang mga numero sa talahanayan upang tumugma ito sa unang haypotesis na kanilang binuo.",
+      "Sisihin ang mga respondente sa maling pagsagot at huwag nang isama ang kanilang datos sa pag-aaral."
+    ],
+    ans: 1
+  },
+  {
+    id: 43,
+    cat: "Katangian ng Mananaliksik",
+    q: "Alin sa mga sumusunod ang nagpapakita ng kritikal na pag-iisip bilang isang pangunahing katangian ng epektibong mananaliksik?",
+    options: [
+      "Pagtimbang sa iba't ibang sanggunian at pagtiyak sa kredibilidad ng may-akda bago gamitin ang datos.",
+      "Agarang paniniwala sa unang artikulong nabasa sa internet nang hindi sinusuri ang pinagmulan nito.",
+      "Paggamit ng mga lumang sanggunian mula pa nang nakaraang siglo dahil sa ito ay may nakalimbag na.",
+      "Pag-iwas sa mga pag-aaral na kumokontra sa sariling pananaw upang hindi mahirapan sa pagsulat."
+    ],
+    ans: 0
+  },
+  {
+    id: 44,
+    cat: "Etika sa Pananaliksik",
+    q: "Ano ang tawag sa hindi etikal na gawain ng pag-angkin sa ideya, salita, o gawa ng ibang tao nang walang kaukulang pagkilala sa orihinal na may-akda?",
+    options: [
+      "Falsification",
+      "Fabrication",
+      "Paraphrasing",
+      "Plagiarism"
+    ],
+    ans: 3
+  },
+  {
+    id: 45,
+    cat: "Etika sa Pananaliksik",
+    q: "Kung ikaw ay magpapayo sa isang kamag-aral sa SNHS kung paano tamang gamitin ang ideya ng isang eksperto sa kanyang pananaliksik, alin ang pinakamabisang paraan?",
+    options: [
+      "Kopyahin nang buo ang pahina ng libro at ilagay sa apendiks upang mabawasan ang kailangang isulat sa katawan.",
+      "Isulat ang ideya gamit ang sariling pag-unawa at ilagay ang apelyido ng may-akda at taon ng pagkakalathala.",
+      "Banggitin ang pamagat ng website sa dulo ng papel at kopyahin ang lahat ng mahahalagang sinabi ng eksperto sa website na ito.",
+      "Gumamit ng mga ideyang walang pangalan ng may-akda upang hindi na mahirapan sa paggawa ng bibliyograpiya."
+    ],
+    ans: 1
+  },
+  {
+    id: 46,
+    cat: "Pagsusuri ng Tekstong Biswal (Bar Graph)",
+    contextKey: "graph",
+    q: "Batay sa Bar Graph, sa isang akademikong papel, nais patunayan ng mananaliksik na ang digital na kapaligiran ay mas malakas na nakaaapekto sa pagbasa kaysa sa pisikal na suplay ng mga aklat. Aling dalawang bar ang dapat niyang paghambingin?",
+    options: [
+      "Ang unang bar (85%) at ang ikalawang bar (72%) na may pagitan na 13%.",
+      "Ang ikatlong bar (60%) at ang ikaapat na bar (45%) na may pagitan na 15%.",
+      "Ang ikalawang bar (72%) at ang ikatlong bar (60%) na may pagitan na 12%.",
+      "Ang ikaapat na bar (45%) at ang ikalimang bar (30%) na may pagitan na 15%."
+    ],
+    ans: 2
+  },
+  {
+    id: 47,
+    cat: "Pagsusuri ng Tekstong Biswal (Bar Graph)",
+    contextKey: "graph",
+    q: "Sa isang horizontal bar graph (pahalang na bar) tulad ng ipinakita sa sarbey ng Baitang 10, ano ang kinakatawan ng vertical axis (y-axis) at horizontal axis (x-axis)?",
+    options: [
+      "Ang y-axis ay ang bilang ng tanong at ang x-axis ay ang pangalan ng paaralan.",
+      "Ang y-axis ay ang mga salik at ang x-axis ay ang porsyento ng mag-aaral.",
+      "Ang y-axis ay ang porsyento at ang x-axis ay ang mga salik sa pagbasa.",
+      "Ang y-axis ay ang edad ng kalahok at ang x-axis ay ang antas ng kanilang marka."
+    ],
+    ans: 1
+  },
+  {
+    id: 48,
+    cat: "Pagsusuri ng Tekstong Biswal (Bar Graph)",
+    contextKey: "graph",
+    q: "Kung ang bar graph na ito ay ilalagay sa isang akademikong pag-aaral nang walang nakalagay na yunit (% o bilang ng tao) sa bawat bar, ano ang magiging pangunahing epekto nito sa pag-unawa ng mambabasa?",
+    options: [
+      "Magiging malabo kung ang mga numero ay porsyento o eksaktong bilang ng tao.",
+      "Magiging mas maikli ang oras na gugugulin sa pagbasa ng buong pananaliksik.",
+      "Magiging mas mataas ang antas ng pormalidad ng isinagawang dokumento.",
+      "Magiging mas malinis tingnan ang mga linya at kulay ng buong grapiko."
+    ],
+    ans: 0
+  },
+  {
+    id: 49,
+    cat: "Pagsusuri ng Tekstong Biswal (Bar Graph)",
+    contextKey: "graph",
+    q: "Kapag gumamit ng Grouped Bar Graph para sa kasarian (lalaki at babae) sa pagsusuri ng kasanayan sa pagbasa ng mga mag-aaral, aling karagdagang elemento ng tekstong biswal ang dapat idagdag upang maunawaan ito ng mambabasa?",
+    options: [
+      "Ang lagda ng punongguro na nagpapatunay sa resulta ng isinagawang sarbey.",
+      "Ang larawan ng mga mag-aaral habang sinasagutan ang talatanungan.",
+      "Ang teksto na nagpapaliwanag ng kasaysayan ng wikang pambansa.",
+      "Ang pananda o legend na nagpapakita ng kahulugan ng bawat kulay ng bar."
+    ],
+    ans: 3
+  },
+  {
+    id: 50,
+    cat: "Pagsusuri ng Tekstong Biswal (Bar Graph)",
+    contextKey: "graph",
+    q: "Kung nais ng isang guro sa Filipino 10 sa Sorsogon na bumuo ng programang interbensyon na tutugon sa hindi bababa sa dalawang-katlo (2/3 o ≈66.7%) ng populasyon ng Baitang 10 batay sa sarbey, aling kombinasyon ng mga salik ang dapat niyang unahin?",
+    options: [
+      "Kakulangan sa Bokabularyo at Impluwensya ng Social Media at Gadget.",
+      "Kakulangan sa Gabay ng Magulang at Kakulangan sa Kawili-wiling Babasahin.",
+      "Kawalan ng Tahimik na Lugar at Kakulangan sa Gabay ng Magulang.",
+      "Kakulangan sa Kawili-wiling Babasahin at Kawalan ng Tahimik na Lugar."
+    ],
+    ans: 0
+  }
+];
+
+let shuffledQuestions = [];
+let currentIndex = 0;
+let userAnswers = {};
+let timerInterval = null;
+let timeLeft = 3600; // 1 hour = 3600 seconds
+let currentStudent = null;
+
+const STORAGE_PREFIX = "snhs_fil10_q2_exam_v2_";
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Check if device already completed an attempt
+window.addEventListener("DOMContentLoaded", () => {
+  const deviceCompleted = localStorage.getItem(STORAGE_PREFIX + "device_completed");
+  if (deviceCompleted) {
+    const saved = JSON.parse(deviceCompleted);
+    showLockedPreviousResult(saved);
+  }
+});
+
+function showLockedPreviousResult(saved) {
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("timerBox").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  document.getElementById("resStudentName").textContent = saved.student.name;
+  document.getElementById("resStudentMeta").textContent =
+    `Pangkat / Seksyon: ${saved.student.section} • Petsa: ${saved.completedAt}`;
+  document.getElementById("scoreNum").textContent = saved.score;
+
+  const pct = Math.round((saved.score / 50) * 100);
+  document.getElementById("scoreFeedback").textContent =
+    `Nakakuha ka ng ${saved.score} mula sa 50 aytem (${pct}%). Ang pagsusulit na ito ay naisumite na at hindi na maaaring ulitin.`;
+
+  renderReview(saved.questions, saved.answers);
+}
+
+function startExam() {
+  const name = document.getElementById("studentName").value.trim();
+  const section = document.getElementById("studentSection").value.trim();
+  const errorBox = document.getElementById("loginError");
+
+  if (!name || !section) {
+    errorBox.textContent = "Pakipunan ang iyong Buong Pangalan at Pangkat/Seksyon bago magsimula.";
+    errorBox.classList.remove("hidden");
+    return;
+  }
+
+  // Check if this specific normalized name already took the exam
+  const nameKey = STORAGE_PREFIX + "name_" + name.toLowerCase().replace(/\s+/g, "_");
+  const existingRecord = localStorage.getItem(nameKey);
+
+  if (existingRecord) {
+    errorBox.textContent = "PAALALA: Ang mag-aaral na may pangalang ito ay nakapagsumite na ng pagsusulit. Hindi na pinapayagan ang pag-ulit.";
+    errorBox.classList.remove("hidden");
+    return;
+  }
+
+  errorBox.classList.add("hidden");
+  currentStudent = { name, section };
+
+  // Randomize question order!
+  shuffledQuestions = shuffleArray(QUESTIONS);
+  currentIndex = 0;
+  userAnswers = {};
+  timeLeft = 3600;
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  document.getElementById("timerBox").classList.remove("hidden");
+  document.getElementById("studentBadge").textContent = `${name} (${section})`;
+
+  buildPalette();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 300) {
+      document.getElementById("timerBox").classList.add("warning");
+    }
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Naubos na ang isang (1) oras! Awtomatikong isusumite ang iyong pagsusulit.");
+      submitExam();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(timeLeft / 60);
+  const secs = timeLeft % 60;
+  document.getElementById("timerDisplay").textContent =
+    `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function buildPalette() {
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = "";
+  shuffledQuestions.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "p-btn";
+    btn.id = `pbtn_${idx}`;
+    btn.textContent = idx + 1;
+    btn.onclick = () => {
+      currentIndex = idx;
+      renderQuestion();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  let answered = 0;
+  shuffledQuestions.forEach((item, idx) => {
+    const btn = document.getElementById(`pbtn_${idx}`);
+    btn.classList.remove("answered", "current");
+    if (userAnswers[item.id] !== undefined) {
+      btn.classList.add("answered");
+      answered++;
+    }
+    if (idx === currentIndex) {
+      btn.classList.add("current");
+    }
+  });
+  document.getElementById("answeredCount").textContent = `Nasagutan: ${answered} / 50`;
+}
+
+function renderQuestion() {
+  const item = shuffledQuestions[currentIndex];
+  document.getElementById("qCounter").textContent = `Tanong ${currentIndex + 1} ng 50`;
+  document.getElementById("qCategory").textContent = item.cat;
+
+  const ctxDiv = document.getElementById("qContext");
+  if (item.contextKey && CONTEXTS[item.contextKey]) {
+    ctxDiv.innerHTML = CONTEXTS[item.contextKey];
+    ctxDiv.classList.remove("hidden");
+  } else {
+    ctxDiv.innerHTML = "";
+    ctxDiv.classList.add("hidden");
+  }
+
+  document.getElementById("qText").textContent = `${currentIndex + 1}. ${item.q}`;
+
+  const optContainer = document.getElementById("optionsContainer");
+  optContainer.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  item.options.forEach((optText, optIdx) => {
+    const div = document.createElement("div");
+    div.className = "option-item" + (userAnswers[item.id] === optIdx ? " selected" : "");
+    div.onclick = () => selectOption(item.id, optIdx);
+
+    div.innerHTML = `
+      <div class="option-letter">${letters[optIdx]}</div>
+      <div style="flex:1;">${optText}</div>
+    `;
+    optContainer.appendChild(div);
+  });
+
+  document.getElementById("prevBtn").disabled = currentIndex === 0;
+  const nextBtn = document.getElementById("nextBtn");
+  if (currentIndex === shuffledQuestions.length - 1) {
+    nextBtn.textContent = "Tapusin at Ipasa ✓";
+    nextBtn.onclick = confirmSubmit;
+  } else {
+    nextBtn.textContent = "Susunod →";
+    nextBtn.onclick = nextQuestion;
+  }
+
+  updatePalette();
+}
+
+function selectOption(qId, optIdx) {
+  userAnswers[qId] = optIdx;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < shuffledQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+function confirmSubmit() {
+  const answeredCount = Object.keys(userAnswers).length;
+  const unanswered = 50 - answeredCount;
+  let msg = "Sigurado ka bang nais mo nang ipasa ang iyong pagsusulit? Hindi mo na ito maaaring ulitin pagkatapos.";
+  if (unanswered > 0) {
+    msg = `Mayroon ka pang ${unanswered} hindi nasasagutang tanong. Sigurado ka bang nais mo nang ipasa ang pagsusulit?`;
+  }
+  if (confirm(msg)) {
+    submitExam();
+  }
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  let score = 0;
+  shuffledQuestions.forEach(item => {
+    if (userAnswers[item.id] === item.ans) {
+      score++;
+    }
+  });
+
+  const record = {
+    student: currentStudent,
+    score: score,
+    completedAt: new Date().toLocaleString("tl-PH"),
+    questions: shuffledQuestions,
+    answers: userAnswers
+  };
+
+  // Lock exam for Name and Device
+  const nameKey = STORAGE_PREFIX + "name_" + currentStudent.name.toLowerCase().replace(/\s+/g, "_");
+  localStorage.setItem(nameKey, JSON.stringify(record));
+  localStorage.setItem(STORAGE_PREFIX + "device_completed", JSON.stringify(record));
+
+  showLockedPreviousResult(record);
+}
+
+function renderReview(questions, answers) {
+  const container = document.getElementById("reviewContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  questions.forEach((item, idx) => {
+    const userChoice = answers[item.id];
+    const isCorrect = userChoice === item.ans;
+    const div = document.createElement("div");
+    div.className = "review-item " + (isCorrect ? "correct" : "wrong");
+
+    const userText = userChoice !== undefined ? `${letters[userChoice]}. ${item.options[userChoice]}` : "Walang sagot";
+    const correctText = `${letters[item.ans]}. ${item.options[item.ans]}`;
+
+    div.innerHTML = `
+      <div style="font-weight:700; margin-bottom:0.35rem;">
+        ${idx + 1}. ${item.q}
+      </div>
+      <div style="font-size:0.9rem; color:${isCorrect ? '#065f46' : '#991b1b'};">
+        <strong>Iyong Sagot:</strong> ${userText} ${isCorrect ? "✓ (Tama)" : "✗ (Mali)"}
+      </div>
+      ${!isCorrect ? `<div style="font-size:0.9rem; color:#065f46; margin-top:0.2rem;"><strong>Tamang Sagot:</strong> ${correctText}</div>` : ""}
+    `;
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
